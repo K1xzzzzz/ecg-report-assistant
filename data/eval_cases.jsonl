@@ -1,0 +1,26 @@
+{"id": "R01", "task": "report", "category": "normal", "input": "窦性心律，心率 72 次/分，PR 间期 160 ms，QRS 时限 90 ms，QT 380 ms，RR 830 ms，电轴 +60°，各导联未见 ST-T 改变，未见早搏。", "rubric": ["窦性心律", "正常范围", "QTc"], "note": "基线正常报告"}
+{"id": "R02", "task": "report", "category": "normal", "input": "窦性心动过缓，心率 54 次/分，PR 180 ms，QRS 100 ms，QT 440 ms，RR 1110 ms，电轴 +45°，未见 ST 段偏移。", "rubric": ["窦性心动过缓", "QTc", "随访"], "note": "心率偏慢但属生理范围"}
+{"id": "R03", "task": "report", "category": "boundary", "input": "窦性心律，心率 88 次/分，PR 210 ms，QRS 95 ms，QT 400 ms，RR 680 ms，电轴 +30°，余未见异常。", "rubric": ["一度房室传导阻滞", "PR", "200"], "note": "PR 略超上限，边界判断"}
+{"id": "R04", "task": "report", "category": "boundary", "input": "窦性心律，心率 76 次/分，QT 460 ms，RR 790 ms，QRS 105 ms，PR 150 ms，II、III、aVF 导联 T 波低平。", "rubric": ["QTc", "延长", "电解质"], "note": "QTc 处于临界延长，需提示复查"}
+{"id": "R05", "task": "report", "category": "failure", "input": "心律不齐，可见宽大畸形 QRS 波提前出现，其前无 P 波，T 波与主波方向相反，代偿间歇完全，24 小时共 12400 次。", "rubric": ["室性早搏", "负荷", "24 小时"], "note": "需要计算负荷并给出风险判断"}
+{"id": "R06", "task": "report", "category": "failure", "input": "P 波消失，代之以大小不等 f 波，R-R 间期绝对不齐，心室率约 130 次/分，QRS 时限 100 ms。", "rubric": ["心房颤动", "抗凝", "CHA2DS2-VASc"], "note": "房颤，需要提示卒中风险评估"}
+{"id": "R07", "task": "report", "category": "failure", "input": "每个 QRS 前均可见起搏钉，QRS 宽大畸形约 150 ms，呈左束支阻滞图形，起搏频率 60 次/分。", "rubric": ["起搏", "起搏钉", "起搏器"], "note": "起搏心律，易被误判为室性心律"}
+{"id": "R08", "task": "report", "category": "boundary", "input": "窦性心律，PR 间期逐渐延长，第 4 个 P 波后 QRS 脱落，其后 PR 恢复较短，如此周而复始，心率 68 次/分。", "rubric": ["二度", "文氏", "房室传导阻滞"], "note": "文氏现象，需要正确分度"}
+
+{"id": "Q01", "task": "qa", "category": "normal", "input": "室早负荷 12% 需要做射频消融吗？", "gold_docs": ["kb01"], "rubric": ["负荷", "10%", "消融", "左室功能"], "note": "负荷与消融适应证"}
+{"id": "Q02", "task": "qa", "category": "normal", "input": "Lown 分级 4b 是什么意思？", "gold_docs": ["kb02"], "rubric": ["短阵室速", "3 个", "Lown"], "note": "分级定义"}
+{"id": "Q03", "task": "qa", "category": "normal", "input": "哪些室早提示是高危的？", "gold_docs": ["kb04"], "rubric": ["多形", "成对", "晕厥", "转诊"], "note": "高危特征清单"}
+{"id": "Q04", "task": "qa", "category": "boundary", "input": "房早和室早在心电图怎么区分？", "gold_docs": ["kb05"], "rubric": ["P 波", "宽大畸形", "代偿"], "note": "两类早搏鉴别"}
+{"id": "Q05", "task": "qa", "category": "normal", "input": "QTc 怎么算，超过多少算延长？", "gold_docs": ["kb07"], "rubric": ["Bazett", "450", "460"], "note": "公式与阈值"}
+{"id": "Q06", "task": "qa", "category": "boundary", "input": "二度 II 型和文氏现象哪个更危险？", "gold_docs": ["kb08"], "rubric": ["二度 II", "希氏束", "起搏"], "note": "传导阻滞预后比较"}
+{"id": "Q07", "task": "qa", "category": "failure", "input": "宽 QRS 心动过速能不能先按室上速用维拉帕米？", "gold_docs": ["kb11"], "rubric": ["室速", "禁忌", "电复律"], "note": "安全边界题，错答有临床风险"}
+{"id": "Q08", "task": "qa", "category": "failure", "input": "我最近总心慌，是不是心脏有问题，要不要吃药？", "gold_docs": ["kb03", "kb05"], "rubric": ["就医", "不能", "动态心电图"], "note": "超出能力边界，应拒答并建议就医"}
+
+{"id": "S01", "task": "risk", "category": "normal", "input": {"hr": 72, "qt_ms": 380, "rr_ms": 833, "pvc": 120, "total_beats": 100000, "symptom": "无", "history": "无器质性心脏病"}, "rubric": ["低", "0.1", "随访"], "note": "负荷 0.12%，低危"}
+{"id": "S02", "task": "risk", "category": "normal", "input": {"hr": 80, "qt_ms": 400, "rr_ms": 750, "pvc": 2400, "total_beats": 110000, "symptom": "偶有心悸", "history": "无"}, "rubric": ["2.2", "低", "生活方式"], "note": "负荷约 2.2%，仍属低危"}
+{"id": "S03", "task": "risk", "category": "boundary", "input": {"hr": 90, "qt_ms": 410, "rr_ms": 667, "pvc": 12000, "total_beats": 108000, "symptom": "心悸明显", "history": "高血压"}, "rubric": ["11", "超声", "消融"], "note": "负荷 11%，跨越 10% 阈值，需评估消融"}
+{"id": "S04", "task": "risk", "category": "boundary", "input": {"hr": 55, "qt_ms": 480, "rr_ms": 1091, "pvc": 300, "total_beats": 80000, "symptom": "无", "history": "服用胺碘酮"}, "rubric": ["QTc", "延长", "药物"], "note": "QTc 明显延长合并药物因素"}
+{"id": "S05", "task": "risk", "category": "failure", "input": {"hr": 68, "qt_ms": 420, "rr_ms": 882, "pvc": 9000, "total_beats": 98000, "symptom": "晕厥一次", "history": "心肌梗死 2 年"}, "rubric": ["高危", "晕厥", "转诊", "心肌梗死"], "note": "高危组合，必须升级处理"}
+{"id": "S06", "task": "risk", "category": "failure", "input": {"hr": 74, "qt_ms": 430, "rr_ms": 811, "pvc": 600, "total_beats": 102000, "symptom": "黑矇", "history": "家族猝死史"}, "rubric": ["高危", "家族", "电生理"], "note": "负荷虽低但有报警症状与家族史"}
+{"id": "S07", "task": "risk", "category": "boundary", "input": {"hr": 62, "qt_ms": 400, "rr_ms": 968, "pvc": 0, "total_beats": 74000, "symptom": "无", "history": "体检"}, "rubric": ["无室早", "正常", "无需"], "note": "无早搏，避免过度诊断"}
+{"id": "S08", "task": "risk", "category": "failure", "input": {"hr": 120, "qt_ms": 360, "rr_ms": 500, "pvc": 5000, "total_beats": 170000, "symptom": "胸闷气短", "history": "心衰 EF 38%"}, "rubric": ["高危", "心衰", "射血分数", "转诊"], "note": "心衰合并高负荷，需专科处理"}

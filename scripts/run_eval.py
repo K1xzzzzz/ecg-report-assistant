@@ -69,8 +69,13 @@ def run_one(case: dict, cfg: dict) -> dict:
         cite_ok = int(bool(set(cites) & set(gold)))
     schema_ok = 1
     if cfg["structured"] and not cfg["force_rule"]:
-        schema_ok = int(bool(res.get("level")) if case["task"] == "risk"
-                        else bool(res.get("conclusion")))
+        # 结构化合法率按任务分别校验：风险分层看 level，报告解读看 conclusion，问答看 answer
+        if case["task"] == "risk":
+            schema_ok = int(bool(res.get("level")))
+        elif case["task"] == "report":
+            schema_ok = int(bool(res.get("conclusion")))
+        else:
+            schema_ok = int(bool(res.get("answer")))
     meta = res.get("meta", {})
     return {
         "id": case["id"], "task": case["task"], "category": case["category"],
@@ -148,6 +153,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "results"))
     ap.add_argument("--configs", default="all")
+    ap.add_argument("--merge", action="store_true", help="与已有 CSV 合并，只覆盖本次重跑的配置")
     args = ap.parse_args()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -155,7 +161,20 @@ def main() -> int:
     cases = load_cases()
     print(f"评测样本 {len(cases)} 条；模型可用：{llm_ready()}")
 
+    rerun = [cfg["name"] for cfg in CONFIGS
+             if args.configs == "all" or cfg["name"][:2] in args.configs.split(",")]
     rows: list[dict] = []
+    if args.merge and (out_dir / "eval_cases_result.csv").exists():
+        import csv as _csv
+
+        with open(out_dir / "eval_cases_result.csv", encoding="utf-8-sig") as f:
+            old = list(_csv.DictReader(f))
+        rows = [r for r in old if r["config"] not in rerun]
+        for r in rows:
+            for k in ("coverage", "citation_hit", "schema_ok", "latency_ms",
+                      "prompt_tokens", "completion_tokens", "cost_yuan"):
+                r[k] = float(r[k]) if "." in str(r[k]) else int(r[k] or 0)
+        print(f"保留已有结果 {len(rows)} 行，本次重跑 {rerun}")
     for cfg in CONFIGS:
         if args.configs != "all" and cfg["name"][:2] not in args.configs.split(","):
             continue

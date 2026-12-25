@@ -75,9 +75,14 @@ def analyze_report(text: str, use_rag: bool = True, structured: bool = True,
         if structured and parsed is None:
             raise LLMError("输出不是合法 JSON")
         if structured:
+            base = tools.extract_measurements(text)
+            meas = {k: v for k, v in (parsed.get("measurements") or {}).items() if v not in (None, "", "—")}
+            for k, v in base.items():
+                if meas.get(k) is None:
+                    meas[k] = v
             res = {
                 "rhythm": parsed.get("rhythm"),
-                "measurements": parsed.get("measurements", {}),
+                "measurements": meas,
                 "findings": parsed.get("findings", []) or [],
                 "conclusion": parsed.get("conclusion", []) or [],
                 "advice": parsed.get("advice", []) or [],

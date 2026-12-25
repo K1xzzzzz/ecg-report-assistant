@@ -143,11 +143,34 @@ def rule_report(text: str) -> dict:
     summary = "；".join(findings) if findings else "报告描述较少，无法提取足够信息"
     return {
         "rhythm": "窦性心律" if "窦性" in text else "需结合原图判断",
+        "measurements": extract_measurements(text),
         "findings": findings,
         "conclusion": concl,
         "advice": advice,
         "summary": summary,
         "citations": [],
+    }
+
+
+def extract_measurements(text: str) -> dict:
+    """从报告文本抽取常用测量值，并补算 QTc（Bazett），供界面统一展示。"""
+    def grab(pattern: str) -> float | None:
+        m = re.search(pattern, text, re.I)
+        return float(m.group(1)) if m else None
+
+    pr = grab(r"PR[^0-9]{0,6}(\d{2,3})\s*ms")
+    qrs = grab(r"QRS[^0-9]{0,10}(\d{2,3})\s*ms")
+    qt = grab(r"QT[^c][^0-9]{0,6}(\d{2,3})\s*ms")
+    rr = grab(r"RR[^0-9]{0,6}(\d{3,4})\s*ms")
+    hr = grab(r"心率[^0-9]{0,6}(\d{2,3})")
+    qtc = qtc_bazett(qt, rr) if (qt and rr) else None
+    return {
+        "pr_ms": None if pr is None else int(pr),
+        "qrs_ms": None if qrs is None else int(qrs),
+        "qt_ms": None if qt is None else int(qt),
+        "rr_ms": None if rr is None else int(rr),
+        "hr_bpm": None if hr is None else int(hr),
+        "qtc_ms": None if qtc is None else round(qtc, 1),
     }
 
 

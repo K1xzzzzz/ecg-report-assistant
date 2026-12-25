@@ -12,5 +12,47 @@
     "tokens_total": 0,
     "cost_yuan": 0.0,
     "degraded": 0
+  },
+  {
+    "config": "C1 大模型零样本",
+    "n": 24,
+    "coverage_mean": 0.5,
+    "coverage_median": 0.333,
+    "task_success_rate": 0.208,
+    "citation_hit_rate": 0.0,
+    "schema_valid_rate": 1.0,
+    "latency_mean_ms": 5525.0,
+    "latency_p90_ms": 8238.5,
+    "tokens_total": 7631,
+    "cost_yuan": 0.0,
+    "degraded": 0
+  },
+  {
+    "config": "C2 大模型+RAG",
+    "n": 24,
+    "coverage_mean": 0.733,
+    "coverage_median": 0.667,
+    "task_success_rate": 0.458,
+    "citation_hit_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "latency_mean_ms": 5077.6,
+    "latency_p90_ms": 6477.5,
+    "tokens_total": 17550,
+    "cost_yuan": 0.0,
+    "degraded": 0
+  },
+  {
+    "config": "C3 RAG+结构化",
+    "n": 24,
+    "coverage_mean": 0.691,
+    "coverage_median": 0.667,
+    "task_success_rate": 0.417,
+    "citation_hit_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "latency_mean_ms": 8865.6,
+    "latency_p90_ms": 11988.1,
+    "tokens_total": 21043,
+    "cost_yuan": 0.0,
+    "degraded": 0
   }
 ]

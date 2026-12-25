@@ -1,0 +1,16 @@
+[
+  {
+    "config": "C0 规则基线",
+    "n": 24,
+    "coverage_mean": 0.497,
+    "coverage_median": 0.584,
+    "task_success_rate": 0.333,
+    "citation_hit_rate": 0.0,
+    "schema_valid_rate": 1.0,
+    "latency_mean_ms": 0.0,
+    "latency_p90_ms": 0.0,
+    "tokens_total": 0,
+    "cost_yuan": 0.0,
+    "degraded": 0
+  }
+]

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>心电报告解读与风险分层助手</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header>
+  <h1>心电报告解读与风险分层助手</h1>
+  <p class="sub">心电图报告结构化解读 · 心电知识检索问答 · 室早风险分层与随访建议</p>
+  <div id="status" class="status">正在检测模型状态…</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="report">① 报告解读</button>
+  <button class="tab" data-tab="qa">② 知识问答</button>
+  <button class="tab" data-tab="risk">③ 风险分层</button>
+  <button class="tab" data-tab="kb">④ 知识库检索</button>
+</nav>
+
+<main>
+  <!-- 报告解读 -->
+  <section id="panel-report" class="panel active">
+    <label>心电图报告原文
+      <textarea id="report-text" rows="6">窦性心律，心率 88 次/分，PR 间期 210 ms，QRS 时限 95 ms，QT 400 ms，RR 680 ms，电轴 +30°，余未见异常。</textarea>
+    </label>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="report-rag" checked /> 使用知识库（RAG）</label>
+      <label class="check"><input type="checkbox" id="report-struct" checked /> 结构化 JSON 输出</label>
+      <button id="btn-report" class="primary">解读报告</button>
+    </div>
+    <div id="out-report" class="output"></div>
+  </section>
+
+  <!-- 知识问答 -->
+  <section id="panel-qa" class="panel">
+    <label>问题
+      <input id="qa-text" type="text" value="室早负荷 12% 需要做射频消融吗？" />
+    </label>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="qa-rag" checked /> 使用知识库（RAG）</label>
+      <label class="check"><input type="checkbox" id="qa-memory" checked /> 多轮记忆</label>
+      <button id="btn-qa" class="primary">提问</button>
+      <button id="btn-reset" class="ghost">清空会话</button>
+    </div>
+    <div id="out-qa" class="output chat"></div>
+  </section>
+
+  <!-- 风险分层 -->
+  <section id="panel-risk" class="panel">
+    <div class="grid">
+      <label>心率（次/分）<input id="r-hr" type="number" value="68" /></label>
+      <label>QT（ms）<input id="r-qt" type="number" value="420" /></label>
+      <label>RR（ms）<input id="r-rr" type="number" value="882" /></label>
+      <label>室早次数<input id="r-pvc" type="number" value="9000" /></label>
+      <label>总心搏数<input id="r-total" type="number" value="98000" /></label>
+      <label>症状<input id="r-symptom" type="text" value="晕厥一次" /></label>
+      <label>病史<input id="r-history" type="text" value="心肌梗死 2 年" /></label>
+      <label>性别
+        <select id="r-sex"><option value="unknown">未知</option><option value="male">男</option><option value="female">女</option></select>
+      </label>
+    </div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="risk-rag" checked /> 使用知识库（RAG）</label>
+      <label class="check"><input type="checkbox" id="risk-struct" checked /> 结构化 JSON 输出</label>
+      <button id="btn-risk" class="primary">评估风险</button>
+    </div>
+    <div id="out-risk" class="output"></div>
+  </section>
+
+  <!-- 知识库 -->
+  <section id="panel-kb" class="panel">
+    <label>检索关键词<input id="kb-text" type="text" value="室早负荷 消融" /></label>
+    <div class="row"><button id="btn-kb" class="primary">检索知识库</button></div>
+    <div id="out-kb" class="output"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="disclaimer">本系统输出由模型自动生成，仅供医学教育与科研参考，不能替代执业医师的诊断与处方。</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
